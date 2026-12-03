@@ -22,6 +22,8 @@ The backend is stateless. It keeps no images, URLs or results, does not log what
 |---|---|
 | [`frontend/`](frontend/README.md) | React 19, Vite, TypeScript, Tailwind v4, Three.js |
 | [`backend/`](backend/README.md) | FastAPI service that loads the two models |
+| [`Notebooks/`](Notebooks/url/urlbert_training.ipynb) | Training notebooks (URL model; QR notebook to be added) |
+| [`docs/`](docs/architecture.md) | Architecture notes |
 | [`frontend/docs/API_CONTRACT.md`](frontend/docs/API_CONTRACT.md) | Request and response shapes between the two |
 | [`frontend/docs/ML_QUESTIONS.md`](frontend/docs/ML_QUESTIONS.md) | Model settings the model owners must confirm |
 
@@ -45,14 +47,15 @@ Open <http://localhost:5173>. Without model files the backend still starts, and 
 
 To try the interface without a backend, run `npm run dev:mock` in `frontend/`. That mode is labelled as demo output on screen.
 
-## Add the trained models
+## Models
 
-Model weights are not stored in git. Put the QR model at `backend/models/qr/model.pt` and the saved URL model folder in `backend/models/url/`. Details and the settings to confirm (which class is malicious, threshold, image size, normalization, max token length) are in [`backend/models/README.md`](backend/models/README.md).
+- **URL model**: the trained URLBERT-Tiny v6 export (ONNX plus tokenizer) is included in `backend/models/url/`. Its notebook is `Notebooks/url/urlbert_training.ipynb`. In this model class 0 is phishing, so the backend is configured with `malicious_index = 0`.
+- **QR model**: not trained or added yet. Put it at `backend/models/qr/model.pt`; details and the settings to confirm are in [`backend/models/README.md`](backend/models/README.md).
 
 ## Tests
 
 ```powershell
-cd backend; pytest        # 33 tests
+cd backend; pytest        # 35 tests
 cd frontend; npm test     # 20 tests
 ```
 
@@ -61,5 +64,5 @@ The backend tests use tiny random stand-in models to check the loading code. The
 ## Status
 
 - Website and backend work end to end with stand-in models.
-- Real trained models have not been run through the site yet.
+- The URL model is included; the QR model is not added yet, so QR image checks report the model as unavailable.
 - Camera capture has not been tested in a regular browser.
