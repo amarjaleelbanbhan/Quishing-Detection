@@ -63,7 +63,3 @@ The backend tests use tiny random stand-in models to check the loading code. The
 - Website and backend work end to end with stand-in models.
 - Real trained models have not been run through the site yet.
 - Camera capture has not been tested in a regular browser.
-
-## Team
-
-University project by Azhar Ali, Faizan Memon and Amar Jaleel. Amar built the website and the backend; the two models are trained by teammates.
